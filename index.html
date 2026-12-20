@@ -65,7 +65,67 @@
             }
         }
 
-        /* CORTINA DE TRANSICIÓN: LOGO + RESERVANDO FECHA */
+        /* BOTÓN MORPH TO LOADER */
+        .btn-morph {
+            position: relative;
+            overflow: hidden;
+            transition:
+                width 0.32s cubic-bezier(0.65, 0, 0.35, 1),
+                min-width 0.32s cubic-bezier(0.65, 0, 0.35, 1),
+                max-width 0.32s cubic-bezier(0.65, 0, 0.35, 1),
+                height 0.32s cubic-bezier(0.65, 0, 0.35, 1),
+                padding 0.32s cubic-bezier(0.65, 0, 0.35, 1),
+                border-radius 0.32s cubic-bezier(0.65, 0, 0.35, 1),
+                transform 0.15s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+        .btn-morph .btn-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        .btn-morph .btn-loader {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2.5px solid currentColor;
+            border-top-color: transparent;
+            opacity: 0;
+            transform: scale(0.4);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.25s ease;
+        }
+        .btn-morph.is-loading {
+            width: 44px !important;
+            min-width: 44px !important;
+            max-width: 44px !important;
+            height: 44px !important;
+            min-height: 44px !important;
+            padding: 0 !important;
+            border-radius: 999px !important;
+            align-self: center;
+            pointer-events: none;
+        }
+        .btn-morph.is-loading .btn-label {
+            opacity: 0;
+            transform: scale(0.6);
+            pointer-events: none;
+        }
+        .btn-morph.is-loading .btn-loader {
+            opacity: 1;
+            transform: scale(1);
+            animation: morphSpin 0.72s linear infinite;
+        }
+        @keyframes morphSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* CORTINA DE TRANSICIÓN */
         .curtain {
             position: absolute;
             inset: 0;
@@ -128,7 +188,7 @@
             color: var(--lime);
         }
 
-        /* PANTALLA INTRO / SPLASH */
+        /* SPLASH */
         .splash {
             position: absolute;
             inset: 0;
@@ -201,7 +261,7 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-        /* HEADER FIJO SUPERIOR */
+        /* HEADER */
         .topbar {
             display: flex;
             justify-content: space-between;
@@ -241,7 +301,7 @@
             border-bottom: 2px solid var(--lime);
         }
 
-        /* CONTENIDO DE PANTALLAS */
+        /* PANTALLAS */
         .screen {
             display: none;
             flex: 1;
@@ -260,7 +320,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* PORTADA HERO */
+        /* HERO */
         .hero-stage {
             position: relative;
             flex: 1;
@@ -353,7 +413,7 @@
             line-height: 1.02;
         }
 
-        /* BARRA DE PROGRESO Y MINI HEADER */
+        /* PROGRESO */
         .progress-track {
             width: 100%;
             height: 4px;
@@ -430,7 +490,11 @@
             background: none;
             border: none;
             width: auto;
-            padding: 4px 6px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .section-heading {
@@ -448,15 +512,13 @@
             flex-shrink: 0;
         }
 
-        /* PASO 1: EVENTOS */
+        /* PASO 1: EVENTOS (SEPARACIÓN COMPACTA Y UNIFORME) */
         .option-list {
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 5px;
             margin-bottom: 10px;
-            flex: 1;
-            min-height: 0;
-            justify-content: space-between;
+            flex: 0 0 auto;
         }
         .option-card {
             display: flex;
@@ -464,8 +526,8 @@
             justify-content: space-between;
             background: var(--bg-card);
             border: 1.5px solid var(--border-subtle);
-            border-radius: 13px;
-            padding: 9px 13px;
+            border-radius: 12px;
+            padding: 8px 12px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
@@ -483,25 +545,27 @@
             gap: 10px;
         }
         .option-icon {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 8px;
             background: rgba(158, 255, 0, 0.14);
             color: var(--lime);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             flex-shrink: 0;
         }
         .option-title {
             font-weight: 800;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
+            line-height: 1.15;
         }
         .option-sub {
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             color: var(--text-muted);
             margin-top: 1px;
+            line-height: 1.2;
         }
         .option-check {
             width: 19px;
@@ -521,13 +585,13 @@
             color: #0b0d0b;
         }
 
-        /* CALENDARIO DE DISPONIBILIDAD */
+        /* CALENDARIO */
         .calendar-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 8px 10px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             flex-shrink: 0;
         }
         .cal-top {
@@ -551,8 +615,12 @@
             border: 1px solid var(--border-subtle);
             color: #ffffff;
             border-radius: 7px;
-            padding: 3px 9px;
-            font-size: 0.72rem;
+            width: 28px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
             font-weight: 800;
             cursor: pointer;
         }
@@ -569,26 +637,20 @@
             padding-bottom: 2px;
         }
         .cal-day {
-            aspect-ratio: 1.25 / 1;
+            aspect-ratio: 1.35 / 1;
             border-radius: 7px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 700;
             background: rgba(255, 255, 255, 0.04);
             color: #e6eae7;
             cursor: pointer;
             border: 1px solid transparent;
         }
-        .cal-day.empty {
-            background: transparent;
-            cursor: default;
-        }
-        .cal-day.past {
-            opacity: 0.25;
-            cursor: not-allowed;
-        }
+        .cal-day.empty { background: transparent; cursor: default; }
+        .cal-day.past { opacity: 0.25; cursor: not-allowed; }
         .cal-day.booked {
             background: rgba(255, 77, 90, 0.2);
             border-color: rgba(255, 77, 90, 0.55);
@@ -615,25 +677,46 @@
             font-size: 0.6rem;
             color: var(--text-muted);
         }
-        .cal-legend span {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            display: inline-block;
-        }
+        .cal-legend span { display: flex; align-items: center; gap: 4px; }
+        .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
         .dot-ok { background: var(--lime); }
         .dot-pend { background: var(--warning); }
         .dot-busy { background: var(--danger); }
 
-        .field-box {
-            margin-bottom: 8px;
+        .selected-dates-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+            margin-bottom: 7px;
+            min-height: 24px;
             flex-shrink: 0;
         }
+        .date-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(158, 255, 0, 0.16);
+            border: 1px solid rgba(158, 255, 0, 0.55);
+            color: var(--lime);
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 99px;
+        }
+        .date-chip button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 0.72rem;
+            line-height: 1;
+            padding: 0 1px;
+        }
+        .dates-hint { font-size: 0.64rem; color: var(--text-muted); }
+
+        .field-box { margin-bottom: 7px; flex-shrink: 0; }
         .field-label {
             display: block;
             font-size: 0.65rem;
@@ -645,33 +728,27 @@
         }
         .modern-input {
             width: 100%;
-            padding: 9px 12px;
+            padding: 8px 12px;
             border-radius: 11px;
             border: 1.5px solid var(--border-subtle);
             background: var(--bg-card);
             color: #ffffff;
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 600;
             outline: none;
             transition: border-color 0.2s;
         }
-        .modern-input:focus {
-            border-color: var(--lime);
-        }
+        .modern-input:focus { border-color: var(--lime); }
 
-        .time-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-        }
+        .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
         .time-chip {
-            padding: 7px 5px;
+            padding: 6px 5px;
             border-radius: 9px;
             background: var(--bg-card);
             border: 1.5px solid var(--border-subtle);
             text-align: center;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
             cursor: pointer;
             transition: all 0.2s;
@@ -682,7 +759,7 @@
             color: #0b0d0b;
         }
 
-        /* TICKET RESUMEN */
+        /* TICKET */
         .vip-ticket {
             background: linear-gradient(160deg, #1b2216 0%, #121412 100%);
             border: 1.5px solid rgba(158, 255, 0, 0.45);
@@ -701,9 +778,7 @@
             background: radial-gradient(circle at 80% 20%, rgba(158, 255, 0, 0.28), transparent 70%);
             border-bottom: 1px dashed rgba(158, 255, 0, 0.3);
         }
-        .vip-header-left {
-            padding-bottom: 10px;
-        }
+        .vip-header-left { padding-bottom: 10px; }
         .vip-tag {
             display: inline-block;
             background: var(--lime);
@@ -723,41 +798,22 @@
             line-height: 1.05;
             margin-bottom: 4px;
         }
-        .vip-big-time {
-            font-family: 'Anton', sans-serif;
-            font-size: 1.75rem;
-            color: var(--lime);
-        }
-        .vip-dj-photo {
-            width: 105px;
-            height: 112px;
-            object-fit: cover;
-            object-position: top center;
-            flex-shrink: 0;
-        }
-        .vip-body {
-            padding: 10px 16px;
-        }
+        .vip-big-time { font-family: 'Anton', sans-serif; font-size: 1.75rem; color: var(--lime); }
+        .vip-dj-photo { width: 105px; height: 112px; object-fit: cover; object-position: top center; flex-shrink: 0; }
+        .vip-body { padding: 10px 16px; }
         .vip-row {
             display: flex;
             justify-content: space-between;
+            gap: 10px;
             padding: 6px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            font-size: 0.78rem;
+            font-size: 0.77rem;
         }
-        .vip-row:last-child {
-            border-bottom: none;
-        }
-        .vip-row span {
-            color: var(--text-muted);
-        }
-        .vip-row strong {
-            color: #ffffff;
-            text-align: right;
-            max-width: 62%;
-        }
+        .vip-row:last-child { border-bottom: none; }
+        .vip-row span { color: var(--text-muted); flex-shrink: 0; }
+        .vip-row strong { color: #ffffff; text-align: right; max-width: 66%; }
 
-        /* PANEL DEL DJ PARA AGREGAR, ACEPTAR, CANCELAR Y ELIMINAR */
+        /* PANEL DJ */
         .dj-add-card {
             background: var(--bg-card);
             border: 1px solid rgba(158, 255, 0, 0.35);
@@ -773,14 +829,8 @@
             color: var(--lime);
             margin-bottom: 7px;
         }
-        .dj-add-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-        }
-        .dj-add-grid .full-span {
-            grid-column: 1 / -1;
-        }
+        .dj-add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .dj-add-grid .full-span { grid-column: 1 / -1; }
         .dj-add-input {
             width: 100%;
             padding: 7px 9px;
@@ -793,12 +843,11 @@
             font-weight: 600;
             outline: none;
         }
-        .dj-add-input:focus {
-            border-color: var(--lime);
-        }
+        .dj-add-input:focus { border-color: var(--lime); }
         .btn-add-date {
             margin-top: 7px;
             width: 100%;
+            height: 34px;
             padding: 8px 10px;
             border-radius: 10px;
             border: none;
@@ -808,8 +857,10 @@
             font-size: 0.72rem;
             text-transform: uppercase;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
-
         .dj-panel-list {
             display: flex;
             flex-direction: column;
@@ -829,17 +880,8 @@
             flex-direction: column;
             gap: 6px;
         }
-        .booking-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-        .booking-date {
-            font-family: 'Archivo Black', sans-serif;
-            font-size: 0.8rem;
-            color: #ffffff;
-        }
+        .booking-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .booking-date { font-family: 'Archivo Black', sans-serif; font-size: 0.8rem; color: #ffffff; }
         .status-badge {
             font-size: 0.6rem;
             font-weight: 900;
@@ -848,37 +890,16 @@
             border-radius: 99px;
             letter-spacing: 0.5px;
         }
-        .status-pendiente {
-            background: rgba(255, 184, 0, 0.18);
-            color: var(--warning);
-            border: 1px solid rgba(255, 184, 0, 0.45);
-        }
-        .status-aceptada {
-            background: rgba(158, 255, 0, 0.18);
-            color: var(--lime);
-            border: 1px solid rgba(158, 255, 0, 0.5);
-        }
-        .status-cancelada {
-            background: rgba(255, 77, 90, 0.18);
-            color: var(--danger);
-            border: 1px solid rgba(255, 77, 90, 0.45);
-        }
-        .booking-meta {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            line-height: 1.38;
-        }
-        .booking-meta strong {
-            color: #e6eae7;
-        }
-        .booking-actions {
-            display: flex;
-            gap: 6px;
-            margin-top: 2px;
-        }
+        .status-pendiente { background: rgba(255, 184, 0, 0.18); color: var(--warning); border: 1px solid rgba(255, 184, 0, 0.45); }
+        .status-aceptada { background: rgba(158, 255, 0, 0.18); color: var(--lime); border: 1px solid rgba(158, 255, 0, 0.5); }
+        .status-cancelada { background: rgba(255, 77, 90, 0.18); color: var(--danger); border: 1px solid rgba(255, 77, 90, 0.45); }
+        .booking-meta { font-size: 0.7rem; color: var(--text-muted); line-height: 1.38; }
+        .booking-meta strong { color: #e6eae7; }
+        .booking-actions { display: flex; gap: 6px; margin-top: 2px; align-items: center; justify-content: center; }
         .btn-accept, .btn-cancel, .btn-delete {
             flex: 1;
-            padding: 7px 8px;
+            height: 30px;
+            padding: 6px 8px;
             border-radius: 9px;
             border: none;
             font-family: 'Montserrat', sans-serif;
@@ -886,21 +907,13 @@
             font-size: 0.68rem;
             text-transform: uppercase;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
-        .btn-accept {
-            background: var(--lime);
-            color: #0b0d0b;
-        }
-        .btn-cancel {
-            background: rgba(255, 184, 0, 0.16);
-            color: #ffd05b;
-            border: 1px solid rgba(255, 184, 0, 0.4);
-        }
-        .btn-delete {
-            background: rgba(255, 77, 90, 0.16);
-            color: #ff7b85;
-            border: 1px solid rgba(255, 77, 90, 0.45);
-        }
+        .btn-accept { background: var(--lime); color: #0b0d0b; }
+        .btn-cancel { background: rgba(255, 184, 0, 0.16); color: #ffd05b; border: 1px solid rgba(255, 184, 0, 0.4); }
+        .btn-delete { background: rgba(255, 77, 90, 0.16); color: #ff7b85; border: 1px solid rgba(255, 77, 90, 0.45); }
 
         .success-circle {
             width: 56px;
@@ -927,19 +940,14 @@
             margin-bottom: 4px;
             flex-shrink: 0;
         }
-        .success-sub {
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            flex-shrink: 0;
-        }
+        .success-sub { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; flex-shrink: 0; }
 
         .cta-btn {
             margin-top: auto;
             flex-shrink: 0;
             width: 100%;
-            padding: 13px 18px;
+            height: 46px;
+            padding: 12px 18px;
             border: none;
             border-radius: 14px;
             background: var(--lime-gradient);
@@ -954,17 +962,15 @@
             gap: 10px;
             cursor: pointer;
             box-shadow: 0 8px 25px rgba(158, 255, 0, 0.3);
-            transition: transform 0.15s, opacity 0.2s;
             text-decoration: none;
         }
-        .cta-btn:active {
-            transform: scale(0.98);
-        }
+        .cta-btn:active { transform: scale(0.98); }
         .ghost-btn {
             margin-top: 6px;
             flex-shrink: 0;
             width: 100%;
-            padding: 9px;
+            height: 36px;
+            padding: 8px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-subtle);
@@ -973,6 +979,9 @@
             font-size: 0.76rem;
             font-weight: 700;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     </style>
 </head>
@@ -1016,9 +1025,9 @@
                 <h1 class="hero-title">DJ ALEX GUERRA</h1>
             </div>
         </div>
-        <button class="cta-btn" onclick="empezarReserva()">
-            <span>Reservar fecha</span>
-            <span>→</span>
+        <button class="cta-btn btn-morph" onclick="morphAction(this, empezarReserva)">
+            <span class="btn-label"><span>Reservar fecha</span><span>→</span></span>
+            <span class="btn-loader"></span>
         </button>
     </section>
 
@@ -1035,7 +1044,10 @@
                     <strong>ALEX GUERRA</strong>
                 </div>
             </div>
-            <button class="dj-mini-back" onclick="irInicio()">Inicio</button>
+            <button class="dj-mini-back btn-morph" onclick="morphAction(this, irInicio)">
+                <span class="btn-label">Inicio</span>
+                <span class="btn-loader"></span>
+            </button>
         </div>
 
         <h2 class="section-heading">Elige tu evento</h2>
@@ -1087,26 +1099,32 @@
             </div>
         </div>
 
-        <button class="cta-btn" onclick="irPaso(2)">
-            <span>Continuar</span>
-            <span>→</span>
+        <button class="cta-btn btn-morph" onclick="morphAction(this, () => irPaso(2))">
+            <span class="btn-label"><span>Continuar</span><span>→</span></span>
+            <span class="btn-loader"></span>
         </button>
     </section>
 
-    <!-- PANTALLA 2: CALENDARIO DE DISPONIBILIDAD, HORA Y LUGAR -->
+    <!-- PANTALLA 2: CALENDARIO -->
     <section class="screen" id="screen2">
         <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
         <div class="step-label">Paso 2 / 4</div>
 
         <h2 class="section-heading">Disponibilidad y lugar</h2>
-        <p class="section-desc">Toca un día disponible en el calendario</p>
+        <p class="section-desc">Toca una o más fechas disponibles en el calendario</p>
 
         <div class="calendar-card">
             <div class="cal-top">
                 <span class="cal-month-title" id="calMonthTitle">DICIEMBRE 2026</span>
                 <div class="cal-nav-btns">
-                    <button class="cal-btn" onclick="cambiarMes(-1)">‹</button>
-                    <button class="cal-btn" onclick="cambiarMes(1)">›</button>
+                    <button class="cal-btn btn-morph" onclick="morphAction(this, () => cambiarMes(-1), { delay: 140 })">
+                        <span class="btn-label">‹</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                    <button class="cal-btn btn-morph" onclick="morphAction(this, () => cambiarMes(1), { delay: 140 })">
+                        <span class="btn-label">›</span>
+                        <span class="btn-loader"></span>
+                    </button>
                 </div>
             </div>
             <div class="cal-weekdays">
@@ -1114,10 +1132,14 @@
             </div>
             <div class="cal-days" id="calDays"></div>
             <div class="cal-legend">
-                <span><i class="dot dot-ok"></i>Elegida</span>
+                <span><i class="dot dot-ok"></i>Elegidas</span>
                 <span><i class="dot dot-pend"></i>Pendiente</span>
                 <span><i class="dot dot-busy"></i>Ocupada</span>
             </div>
+        </div>
+
+        <div class="selected-dates-bar" id="selectedDatesBar">
+            <span class="dates-hint">Sin fechas elegidas aún</span>
         </div>
 
         <input type="hidden" id="fecha">
@@ -1139,13 +1161,13 @@
             <input class="modern-input" type="text" id="lugar" placeholder="Ej. Salón Las Villas, Lechería">
         </div>
 
-        <button class="cta-btn" onclick="irPaso(3)">
-            <span>Continuar</span>
-            <span>→</span>
+        <button class="cta-btn btn-morph" onclick="morphAction(this, () => irPaso(3))">
+            <span class="btn-label"><span>Continuar</span><span>→</span></span>
+            <span class="btn-loader"></span>
         </button>
     </section>
 
-    <!-- PANTALLA 3: DATOS DEL CLIENTE -->
+    <!-- PANTALLA 3: DATOS -->
     <section class="screen" id="screen3">
         <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
         <div class="step-label">Paso 3 / 4</div>
@@ -1163,11 +1185,14 @@
             <input class="modern-input" type="tel" id="telefono" placeholder="Ej. 0414-1234567">
         </div>
 
-        <button class="cta-btn" onclick="irPaso(4)">
-            <span>Revisar reserva</span>
-            <span>→</span>
+        <button class="cta-btn btn-morph" onclick="morphAction(this, () => irPaso(4))">
+            <span class="btn-label"><span>Revisar reserva</span><span>→</span></span>
+            <span class="btn-loader"></span>
         </button>
-        <button class="ghost-btn" onclick="irPaso(2)">← Volver</button>
+        <button class="ghost-btn btn-morph" onclick="morphAction(this, () => irPaso(2), { delay: 160 })">
+            <span class="btn-label">← Volver</span>
+            <span class="btn-loader"></span>
+        </button>
     </section>
 
     <!-- PANTALLA 4: REVISIÓN -->
@@ -1188,74 +1213,51 @@
                 <img class="vip-dj-photo" src="https://drive.google.com/thumbnail?id=1N2TYEk_IzmJJ5QgYLPne4jMPW1IEohfw&sz=w500" alt="DJ Alex Guerra">
             </div>
             <div class="vip-body">
-                <div class="vip-row">
-                    <span>Fecha</span>
-                    <strong id="ticketFecha">-</strong>
-                </div>
-                <div class="vip-row">
-                    <span>Evento</span>
-                    <strong id="ticketEvento">-</strong>
-                </div>
-                <div class="vip-row">
-                    <span>Lugar</span>
-                    <strong id="ticketLugar">-</strong>
-                </div>
-                <div class="vip-row">
-                    <span>A nombre de</span>
-                    <strong id="ticketCliente">-</strong>
-                </div>
-                <div class="vip-row">
-                    <span>Contacto</span>
-                    <strong id="ticketTelefono">-</strong>
-                </div>
+                <div class="vip-row"><span>Fechas</span><strong id="ticketFecha">-</strong></div>
+                <div class="vip-row"><span>Evento</span><strong id="ticketEvento">-</strong></div>
+                <div class="vip-row"><span>Lugar</span><strong id="ticketLugar">-</strong></div>
+                <div class="vip-row"><span>A nombre de</span><strong id="ticketCliente">-</strong></div>
+                <div class="vip-row"><span>Contacto</span><strong id="ticketTelefono">-</strong></div>
             </div>
         </div>
 
-        <button class="cta-btn" id="btnConfirmar" onclick="confirmarReserva()">
-            <span>Confirmar reserva</span>
-            <span>→</span>
+        <button class="cta-btn btn-morph" id="btnConfirmar" onclick="confirmarReserva()">
+            <span class="btn-label"><span>Confirmar reserva</span><span>→</span></span>
+            <span class="btn-loader"></span>
         </button>
-        <button class="ghost-btn" onclick="irPaso(3)">← Editar datos</button>
+        <button class="ghost-btn btn-morph" onclick="morphAction(this, () => irPaso(3), { delay: 160 })">
+            <span class="btn-label">← Editar datos</span>
+            <span class="btn-loader"></span>
+        </button>
     </section>
 
     <!-- PANTALLA 5: ÉXITO -->
     <section class="screen" id="screen5">
         <div class="success-circle">✓</div>
         <h2 class="success-title" id="successTitle">¡LISTO!</h2>
-        <p class="success-sub">Tu fecha quedó pendiente por aprobación del DJ.</p>
+        <p class="success-sub">Tus fechas quedaron pendientes por aprobación del DJ.</p>
 
         <div class="vip-ticket">
             <div class="vip-body">
-                <div class="vip-row">
-                    <span>Estado</span>
-                    <strong>Pendiente de aprobación</strong>
-                </div>
-                <div class="vip-row">
-                    <span>Fecha y hora</span>
-                    <strong id="finalFechaHora">-</strong>
-                </div>
-                <div class="vip-row">
-                    <span>Evento</span>
-                    <strong id="finalEvento">-</strong>
-                </div>
-                <div class="vip-row">
-                    <span>Lugar</span>
-                    <strong id="finalLugar">-</strong>
-                </div>
+                <div class="vip-row"><span>Estado</span><strong>Pendiente de aprobación</strong></div>
+                <div class="vip-row"><span>Fechas y hora</span><strong id="finalFechaHora">-</strong></div>
+                <div class="vip-row"><span>Evento</span><strong id="finalEvento">-</strong></div>
+                <div class="vip-row"><span>Lugar</span><strong id="finalLugar">-</strong></div>
             </div>
         </div>
 
-        <a id="btnWhatsAppReserva" class="cta-btn" href="#" target="_blank" rel="noopener noreferrer" style="margin-bottom: 2px;">
-            <span>Confirmar por WhatsApp</span>
-            <span>→</span>
+        <a id="btnWhatsAppReserva" class="cta-btn btn-morph" href="#" target="_blank" rel="noopener noreferrer" style="margin-bottom: 2px;" onclick="handleWhatsAppMorph(event, this)">
+            <span class="btn-label"><span>Confirmar por WhatsApp</span><span>→</span></span>
+            <span class="btn-loader"></span>
         </a>
 
-        <button class="ghost-btn" onclick="irInicio()">
-            <span>Volver al inicio</span>
+        <button class="ghost-btn btn-morph" onclick="morphAction(this, irInicio, { delay: 160 })">
+            <span class="btn-label"><span>Volver al inicio</span></span>
+            <span class="btn-loader"></span>
         </button>
     </section>
 
-    <!-- PANTALLA 6: PANEL PRIVADO DEL DJ -->
+    <!-- PANTALLA 6: PANEL DEL DJ -->
     <section class="screen" id="screen6">
         <div class="step-label">Acceso Privado</div>
         <h2 class="section-heading">Panel del DJ</h2>
@@ -1264,9 +1266,9 @@
         <div id="djLoginBox" class="field-box">
             <label class="field-label" for="djPinInput">Clave del DJ</label>
             <input class="modern-input" type="password" id="djPinInput" placeholder="••••">
-            <button class="cta-btn" style="margin-top: 12px;" onclick="iniciarSesionDJ()">
-                <span>Entrar al panel</span>
-                <span>→</span>
+            <button class="cta-btn btn-morph" style="margin-top: 12px;" onclick="morphAction(this, iniciarSesionDJ, { async: true })">
+                <span class="btn-label"><span>Entrar al panel</span><span>→</span></span>
+                <span class="btn-loader"></span>
             </button>
         </div>
 
@@ -1283,22 +1285,31 @@
                         <option value="pendiente">Estado: Pendiente</option>
                     </select>
                 </div>
-                <button class="btn-add-date" onclick="agregarFechaDJ()">Guardar fecha en agenda</button>
+                <button class="btn-add-date btn-morph" onclick="morphAction(this, agregarFechaDJ, { async: true })">
+                    <span class="btn-label">Guardar fecha en agenda</span>
+                    <span class="btn-loader"></span>
+                </button>
             </div>
 
             <div class="dj-panel-list" id="djBookingsList"></div>
         </div>
 
-        <button class="ghost-btn" onclick="cerrarPanelDJ()">← Volver al inicio</button>
+        <button class="ghost-btn btn-morph" onclick="morphAction(this, cerrarPanelDJ, { delay: 160 })">
+            <span class="btn-label">← Volver al inicio</span>
+            <span class="btn-loader"></span>
+        </button>
     </section>
 
 </div>
 
 <script>
     const WHATSAPP_BOOKING = '584248701904';
+    // Pega aquí tu URL /exec de Google Apps Script si sirves el HTML fuera de Apps Script
+    const APPS_SCRIPT_URL = '';
 
     const reserva = {
         evento: '',
+        fechas: [],
         fecha: '',
         hora: '',
         lugar: '',
@@ -1318,18 +1329,56 @@
         'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
     ];
 
+    async function morphAction(btn, fn, opts = {}) {
+        if (!btn || btn.dataset.morphing === '1') return;
+        const delay = opts.delay ?? 260;
+        btn.dataset.morphing = '1';
+        btn.classList.add('is-loading');
+        try {
+            if (opts.async) {
+                await Promise.all([
+                    Promise.resolve(fn()),
+                    new Promise(r => setTimeout(r, delay))
+                ]);
+            } else {
+                await new Promise(r => setTimeout(r, delay));
+                fn();
+            }
+        } finally {
+            setTimeout(() => {
+                btn.classList.remove('is-loading');
+                delete btn.dataset.morphing;
+            }, 120);
+        }
+    }
+
+    function handleWhatsAppMorph(event, linkEl) {
+        if (linkEl.dataset.morphing === '1') {
+            event.preventDefault();
+            return;
+        }
+        event.preventDefault();
+        const href = linkEl.href;
+        linkEl.dataset.morphing = '1';
+        linkEl.classList.add('is-loading');
+        setTimeout(() => {
+            window.open(href, '_blank', 'noopener,noreferrer');
+            linkEl.classList.remove('is-loading');
+            delete linkEl.dataset.morphing;
+        }, 380);
+    }
+
     window.addEventListener('load', async () => {
         await cargarDisponibilidad();
         renderCalendario();
+        renderFechasElegidas();
 
         const params = new URLSearchParams(window.location.search);
         const esAccesoDJ = params.get('dj') === '1' || window.location.hash === '#dj';
 
         setTimeout(() => {
             document.getElementById('splashScreen').classList.add('hide');
-            if (esAccesoDJ) {
-                mostrarPantalla(6);
-            }
+            if (esAccesoDJ) mostrarPantalla(6);
         }, esAccesoDJ ? 400 : 1800);
     });
 
@@ -1348,22 +1397,22 @@
         }
     });
 
+    function obtenerFechasOrdenadas() {
+        return [...new Set(reserva.fechas)].sort();
+    }
+
     function construirEnlaceWhatsApp(datosReserva) {
         const lugarLimpio = (datosReserva.lugar || '').trim();
-        const lugarFormateado = lugarLimpio
-            ? lugarLimpio.charAt(0).toUpperCase() + lugarLimpio.slice(1)
-            : '';
-
+        const lugarFormateado = lugarLimpio ? lugarLimpio.charAt(0).toUpperCase() + lugarLimpio.slice(1) : '';
         const clienteLimpio = (datosReserva.cliente || '').trim();
-        const clienteFormateado = clienteLimpio
-            ? clienteLimpio.charAt(0).toUpperCase() + clienteLimpio.slice(1)
-            : '';
+        const clienteFormateado = clienteLimpio ? clienteLimpio.charAt(0).toUpperCase() + clienteLimpio.slice(1) : '';
+        const listaFechas = (datosReserva.fechas && datosReserva.fechas.length) ? datosReserva.fechas.join(', ') : datosReserva.fecha;
 
         const texto = [
             '*🎧 SOLICITUD DE RESERVA — DJ ALEX GUERRA*',
             '━━━━━━━━━━━━━━━━━━━━',
             `*🎉 Evento:* ${datosReserva.evento}`,
-            `*📅 Fecha:* ${datosReserva.fecha}`,
+            `*📅 Fechas:* ${listaFechas}`,
             `*⏰ Hora:* ${datosReserva.hora}`,
             `*📍 Lugar:* ${lugarFormateado}`,
             `*👤 Cliente:* ${clienteFormateado}`,
@@ -1377,9 +1426,15 @@
 
     async function cargarDisponibilidad() {
         try {
-            const res = await fetch('/disponibilidad');
+            const url = APPS_SCRIPT_URL
+                ? `${APPS_SCRIPT_URL}?action=disponibilidad`
+                : '/disponibilidad';
+            const res = await fetch(url);
             if (res.ok) {
-                reservasGuardadas = await res.json();
+                const data = await res.json();
+                reservasGuardadas = Array.isArray(data)
+                    ? data
+                    : (data.bookings || data.reservas || []);
                 renderCalendario();
             }
         } catch (e) {
@@ -1390,16 +1445,12 @@
     function lanzarCortina(callback, textoEstado = 'RESERVANDO FECHA...') {
         const curtain = document.getElementById('curtain');
         document.getElementById('curtainStatus').innerText = textoEstado;
-
         curtain.classList.remove('exit-up');
         curtain.classList.add('active');
-
         setTimeout(() => {
             if (callback) callback();
             curtain.classList.add('exit-up');
-            setTimeout(() => {
-                curtain.classList.remove('active', 'exit-up');
-            }, 450);
+            setTimeout(() => { curtain.classList.remove('active', 'exit-up'); }, 450);
         }, 2000);
     }
 
@@ -1411,15 +1462,12 @@
     function mostrarPantalla(num) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById('screen' + num).classList.add('active');
-
         if (num === 0) setNavActiva('inicio');
         else if (num >= 1 && num <= 5) setNavActiva('reserva');
         else setNavActiva('');
     }
 
-    function irInicio() {
-        mostrarPantalla(0);
-    }
+    function irInicio() { mostrarPantalla(0); }
 
     function empezarReserva() {
         lanzarCortina(() => {
@@ -1438,85 +1486,74 @@
         irInicio();
     }
 
+    async function fetchReservasDJ(pin) {
+        if (APPS_SCRIPT_URL) {
+            const res = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(pin)}`);
+            if (!res.ok) throw new Error('Error consultando panel DJ');
+            const data = await res.json();
+            if (data.error) throw new Error(data.error);
+            return data.bookings || data.reservas || [];
+        }
+        const res = await fetch('/dj/reservas', { headers: { 'x-dj-pin': pin } });
+        if (!res.ok) throw new Error('Clave incorrecta');
+        const data = await res.json();
+        return data.reservas || data.bookings || [];
+    }
+
     async function refrescarReservasDJ() {
-        const refresh = await fetch('/dj/reservas', {
-            headers: { 'x-dj-pin': pinDJ }
-        });
-        const data = await refresh.json();
-        reservasDJ = data.reservas || [];
+        reservasDJ = await fetchReservasDJ(pinDJ);
         renderPanelDJ();
         await cargarDisponibilidad();
     }
 
     async function iniciarSesionDJ() {
         const inputPin = document.getElementById('djPinInput').value.trim();
-        if (!inputPin) {
-            alert('Escribe tu clave del DJ.');
-            return;
-        }
-
+        if (!inputPin) { alert('Escribe tu clave del DJ.'); return; }
         try {
-            const res = await fetch('/dj/reservas', {
-                headers: { 'x-dj-pin': inputPin }
-            });
-
-            if (!res.ok) {
-                alert('Clave incorrecta.');
-                return;
-            }
-
-            const data = await res.json();
+            reservasDJ = await fetchReservasDJ(inputPin);
             pinDJ = inputPin;
-            reservasDJ = data.reservas || [];
-
             document.getElementById('djLoginBox').style.display = 'none';
             document.getElementById('djManageArea').style.display = 'flex';
             document.getElementById('djPanelDesc').innerText = 'Agrega, acepta, cancela o elimina fechas';
             renderPanelDJ();
         } catch (err) {
-            alert('Error conectando con el servidor.');
+            alert('Clave incorrecta o error conectando con el servidor.');
         }
     }
 
     async function agregarFechaDJ() {
         if (!pinDJ) return;
-
         const fechaVal = document.getElementById('djNuevaFecha').value;
         const horaVal = document.getElementById('djNuevaHora').value.trim();
         const eventoVal = document.getElementById('djNuevoEvento').value.trim();
         const lugarVal = document.getElementById('djNuevoLugar').value.trim();
         const estadoVal = document.getElementById('djNuevoEstado').value;
-
-        if (!fechaVal) {
-            alert('Selecciona una fecha para agregar.');
-            return;
-        }
-
+        if (!fechaVal) { alert('Selecciona una fecha para agregar.'); return; }
         try {
-            const res = await fetch('/dj/reservas', {
+            const payload = {
+                action: 'create',
+                pin: pinDJ,
+                fechas: [fechaVal],
+                fecha: fechaVal,
+                hora: horaVal || 'Por definir',
+                evento: eventoVal || 'Fecha bloqueada / Show directo',
+                lugar: lugarVal || 'Agenda DJ',
+                cliente: 'DJ Alex Guerra',
+                telefono: '-',
+                estado: estadoVal
+            };
+            const res = await fetch(APPS_SCRIPT_URL || '/dj/reservas', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-dj-pin': pinDJ
-                },
-                body: JSON.stringify({
-                    fecha: fechaVal,
-                    hora: horaVal || 'Por definir',
-                    evento: eventoVal || 'Fecha bloqueada / Show directo',
-                    lugar: lugarVal || 'Agenda DJ',
-                    cliente: 'DJ Alex Guerra',
-                    telefono: '-',
-                    estado: estadoVal
-                })
+                headers: APPS_SCRIPT_URL
+                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
+                    : { 'Content-Type': 'application/json', 'x-dj-pin': pinDJ },
+                body: JSON.stringify(payload)
             });
-
             if (!res.ok) throw new Error('No se pudo agregar la fecha');
-
             document.getElementById('djNuevaFecha').value = '';
             document.getElementById('djNuevaHora').value = '';
             document.getElementById('djNuevoEvento').value = '';
             document.getElementById('djNuevoLugar').value = '';
-
             await refrescarReservasDJ();
         } catch (err) {
             alert('No se pudo agregar la fecha.');
@@ -1529,15 +1566,10 @@
             cont.innerHTML = `<p class="section-desc">Aún no hay fechas registradas en la agenda.</p>`;
             return;
         }
-
-        const ordenadas = [...reservasDJ].sort((a, b) => b.id - a.id);
-
+        const ordenadas = [...reservasDJ].sort((a, b) => Number(b.id) - Number(a.id));
         cont.innerHTML = ordenadas.map(item => {
-            const estado = item.estado || 'pendiente';
-            const badgeClase =
-                estado === 'aceptada' ? 'status-aceptada' :
-                estado === 'cancelada' ? 'status-cancelada' : 'status-pendiente';
-
+            const estado = (item.estado || 'pendiente').toLowerCase();
+            const badgeClase = estado === 'aceptada' ? 'status-aceptada' : estado === 'cancelada' ? 'status-cancelada' : 'status-pendiente';
             return `
                 <div class="booking-card">
                     <div class="booking-top">
@@ -1549,9 +1581,15 @@
                         Cliente: <strong>${item.cliente || '-'}</strong> (${item.telefono || '-'})
                     </div>
                     <div class="booking-actions">
-                        <button class="btn-accept" onclick="actualizarEstadoReserva(${item.id}, 'aceptada')">Aceptar</button>
-                        <button class="btn-cancel" onclick="actualizarEstadoReserva(${item.id}, 'cancelada')">Cancelar</button>
-                        <button class="btn-delete" onclick="eliminarReservaDJ(${item.id})">Eliminar</button>
+                        <button class="btn-accept btn-morph" onclick="morphAction(this, () => actualizarEstadoReserva('${item.id}', 'aceptada'), { async: true })">
+                            <span class="btn-label">Aceptar</span><span class="btn-loader"></span>
+                        </button>
+                        <button class="btn-cancel btn-morph" onclick="morphAction(this, () => actualizarEstadoReserva('${item.id}', 'cancelada'), { async: true })">
+                            <span class="btn-label">Cancelar</span><span class="btn-loader"></span>
+                        </button>
+                        <button class="btn-delete btn-morph" onclick="morphAction(this, () => eliminarReservaDJ('${item.id}'), { async: true })">
+                            <span class="btn-label">Eliminar</span><span class="btn-loader"></span>
+                        </button>
                     </div>
                 </div>
             `;
@@ -1561,13 +1599,18 @@
     async function actualizarEstadoReserva(id, nuevoEstado) {
         if (!pinDJ) return;
         try {
-            const res = await fetch(`/dj/reservas/${id}`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-dj-pin': pinDJ
-                },
-                body: JSON.stringify({ estado: nuevoEstado })
+            const url = APPS_SCRIPT_URL || `/dj/reservas/${id}`;
+            const method = APPS_SCRIPT_URL ? 'POST' : 'PATCH';
+            const res = await fetch(url, {
+                method,
+                headers: APPS_SCRIPT_URL
+                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
+                    : { 'Content-Type': 'application/json', 'x-dj-pin': pinDJ },
+                body: JSON.stringify(
+                    APPS_SCRIPT_URL
+                        ? { action: 'update_status', pin: pinDJ, id, estado: nuevoEstado }
+                        : { estado: nuevoEstado }
+                )
             });
             if (!res.ok) throw new Error('No se pudo actualizar');
             await refrescarReservasDJ();
@@ -1578,13 +1621,18 @@
 
     async function eliminarReservaDJ(id) {
         if (!pinDJ) return;
-        const confirmar = confirm('¿Eliminar esta fecha/reserva de forma permanente?');
-        if (!confirmar) return;
-
+        if (!confirm('¿Eliminar esta fecha/reserva de forma permanente?')) return;
         try {
-            const res = await fetch(`/dj/reservas/${id}`, {
-                method: 'DELETE',
-                headers: { 'x-dj-pin': pinDJ }
+            const url = APPS_SCRIPT_URL || `/dj/reservas/${id}`;
+            const method = APPS_SCRIPT_URL ? 'POST' : 'DELETE';
+            const res = await fetch(url, {
+                method,
+                headers: APPS_SCRIPT_URL
+                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
+                    : { 'x-dj-pin': pinDJ },
+                body: APPS_SCRIPT_URL
+                    ? JSON.stringify({ action: 'delete', pin: pinDJ, id })
+                    : undefined
             });
             if (!res.ok) throw new Error('No se pudo eliminar');
             await refrescarReservasDJ();
@@ -1616,39 +1664,61 @@
         return `${year}-${m}-${d}`;
     }
 
+    function renderFechasElegidas() {
+        const bar = document.getElementById('selectedDatesBar');
+        if (!bar) return;
+        const ordenadas = obtenerFechasOrdenadas();
+        reserva.fechas = ordenadas;
+        reserva.fecha = ordenadas.join(', ');
+        document.getElementById('fecha').value = reserva.fecha;
+
+        if (!ordenadas.length) {
+            bar.innerHTML = `<span class="dates-hint">Sin fechas elegidas aún (puedes elegir 1 o más)</span>`;
+            return;
+        }
+        bar.innerHTML = ordenadas.map(iso => `
+            <span class="date-chip">
+                ${iso}
+                <button type="button" aria-label="Quitar ${iso}" onclick="quitarFechaCalendario('${iso}')">×</button>
+            </span>
+        `).join('');
+    }
+
+    function quitarFechaCalendario(iso) {
+        reserva.fechas = reserva.fechas.filter(f => f !== iso);
+        renderFechasElegidas();
+        renderCalendario();
+    }
+
     function renderCalendario() {
         const calDays = document.getElementById('calDays');
         if (!calDays) return;
-
         const year = mesActual.getFullYear();
         const month = mesActual.getMonth();
         document.getElementById('calMonthTitle').innerText = `${mesesNombres[month]} ${year}`;
 
         const primerDiaSemana = (new Date(year, month, 1).getDay() + 6) % 7;
         const totalDias = new Date(year, month + 1, 0).getDate();
-
         const hoy = new Date();
         hoy.setHours(0, 0, 0, 0);
 
         const fechasAceptadas = new Set(
-            reservasGuardadas.filter(r => r.estado === 'aceptada').map(r => r.fecha)
+            reservasGuardadas.filter(r => (r.estado || '').toLowerCase() === 'aceptada').map(r => r.fecha)
         );
         const fechasPendientes = new Set(
-            reservasGuardadas.filter(r => r.estado === 'pendiente').map(r => r.fecha)
+            reservasGuardadas.filter(r => (r.estado || '').toLowerCase() === 'pendiente').map(r => r.fecha)
         );
+        const elegidasSet = new Set(reserva.fechas);
 
         let html = '';
-        for (let i = 0; i < primerDiaSemana; i++) {
-            html += `<div class="cal-day empty"></div>`;
-        }
-
+        for (let i = 0; i < primerDiaSemana; i++) html += `<div class="cal-day empty"></div>`;
         for (let dia = 1; dia <= totalDias; dia++) {
             const iso = formatoISO(year, month, dia);
             const fechaObj = new Date(year, month, dia);
             const esPasada = fechaObj < hoy;
             const esOcupada = fechasAceptadas.has(iso);
             const esPendiente = fechasPendientes.has(iso);
-            const esSeleccionada = reserva.fecha === iso;
+            const esSeleccionada = elegidasSet.has(iso);
 
             let clases = 'cal-day';
             if (esPasada) clases += ' past';
@@ -1659,90 +1729,98 @@
             const clickAttr = (!esPasada && !esOcupada) ? `onclick="elegirFechaCalendario('${iso}')"` : '';
             html += `<div class="${clases}" ${clickAttr}>${dia}</div>`;
         }
-
         calDays.innerHTML = html;
     }
 
     function elegirFechaCalendario(iso) {
-        reserva.fecha = iso;
-        document.getElementById('fecha').value = iso;
+        if (reserva.fechas.includes(iso)) {
+            reserva.fechas = reserva.fechas.filter(f => f !== iso);
+        } else {
+            reserva.fechas.push(iso);
+        }
+        renderFechasElegidas();
         renderCalendario();
     }
 
     function irPaso(paso) {
         if (paso === 2) {
-            if (!reserva.evento) {
-                alert('Selecciona primero el tipo de evento.');
-                return;
-            }
+            if (!reserva.evento) { alert('Selecciona primero el tipo de evento.'); return; }
+            renderFechasElegidas();
             renderCalendario();
         }
-
         if (paso === 3) {
-            const fechaVal = reserva.fecha || document.getElementById('fecha').value;
+            const ordenadas = obtenerFechasOrdenadas();
             const lugarVal = document.getElementById('lugar').value.trim();
-            if (!fechaVal || !reserva.hora || !lugarVal) {
-                alert('Selecciona una fecha en el calendario, la hora y el lugar.');
+            if (!ordenadas.length || !reserva.hora || !lugarVal) {
+                alert('Selecciona al menos una fecha en el calendario, la hora y el lugar.');
                 return;
             }
-            reserva.fecha = fechaVal;
+            reserva.fechas = ordenadas;
+            reserva.fecha = ordenadas.join(', ');
             reserva.lugar = lugarVal;
         }
-
         if (paso === 4) {
             const clienteVal = document.getElementById('cliente').value.trim();
             const telVal = document.getElementById('telefono').value.trim();
-            if (!clienteVal || !telVal) {
-                alert('Escribe tu nombre y tu WhatsApp.');
-                return;
-            }
+            if (!clienteVal || !telVal) { alert('Escribe tu nombre y tu WhatsApp.'); return; }
             reserva.cliente = clienteVal;
             reserva.telefono = telVal;
-
             document.getElementById('ticketHora').innerText = reserva.hora;
-            document.getElementById('ticketFecha').innerText = reserva.fecha;
+            document.getElementById('ticketFecha').innerText = obtenerFechasOrdenadas().join(' • ');
             document.getElementById('ticketEvento').innerText = reserva.evento;
             document.getElementById('ticketLugar').innerText = reserva.lugar;
             document.getElementById('ticketCliente').innerText = reserva.cliente;
             document.getElementById('ticketTelefono').innerText = reserva.telefono;
         }
-
         mostrarPantalla(paso);
     }
 
     async function confirmarReserva() {
         const btn = document.getElementById('btnConfirmar');
-        btn.innerHTML = '<span>Confirmando...</span>';
+        if (btn.dataset.morphing === '1') return;
+        btn.dataset.morphing = '1';
+        btn.classList.add('is-loading');
         btn.disabled = true;
 
-        try {
-            const respuesta = await fetch('/reservas', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(reserva)
-            });
+        const fechasOrdenadas = obtenerFechasOrdenadas();
+        const payload = {
+            ...reserva,
+            action: 'create',
+            fechas: fechasOrdenadas,
+            fecha: fechasOrdenadas.join(', ')
+        };
 
+        try {
+            const respuesta = await fetch(APPS_SCRIPT_URL || '/reservas', {
+                method: 'POST',
+                headers: APPS_SCRIPT_URL
+                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
+                    : { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
             if (!respuesta.ok) throw new Error('Error en respuesta del servidor');
             await respuesta.json();
             await cargarDisponibilidad();
 
             const primerNombre = reserva.cliente.split(' ')[0].toUpperCase();
+            const textoFechas = fechasOrdenadas.join(' • ');
             document.getElementById('successTitle').innerText = '¡LISTO, ' + primerNombre + '!';
-            document.getElementById('finalFechaHora').innerText = reserva.fecha + ' • ' + reserva.hora;
+            document.getElementById('finalFechaHora').innerText = textoFechas + ' • ' + reserva.hora;
             document.getElementById('finalEvento').innerText = reserva.evento;
             document.getElementById('finalLugar').innerText = reserva.lugar;
-            document.getElementById('btnWhatsAppReserva').href = construirEnlaceWhatsApp(reserva);
+            document.getElementById('btnWhatsAppReserva').href = construirEnlaceWhatsApp(payload);
 
             lanzarCortina(() => {
                 mostrarPantalla(5);
-                btn.innerHTML = '<span>Confirmar reserva</span><span>→</span>';
+                btn.classList.remove('is-loading');
                 btn.disabled = false;
-            }, 'RESERVANDO FECHA...');
-
+                delete btn.dataset.morphing;
+            }, 'RESERVANDO FECHAS...');
         } catch (error) {
-            alert('❌ Error conectando con el servidor. Verifica que node server.js esté abierto.');
-            btn.innerHTML = '<span>Confirmar reserva</span><span>→</span>';
+            alert('❌ Error conectando con el servidor. Verifica tu URL de Apps Script o servidor.');
+            btn.classList.remove('is-loading');
             btn.disabled = false;
+            delete btn.dataset.morphing;
         }
     }
 </script>
